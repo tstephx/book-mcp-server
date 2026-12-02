@@ -1,11 +1,3 @@
----
-status: active
-tags: [project/book-mcp-server, format/readme]
-type: project
-created: '2026-02-24'
-modified: '2026-07-28'
----
-
 # book-mcp-server
 
 Two MCP servers and a CLI pipeline for building and using a personal AI-searchable book library.
@@ -177,3 +169,7 @@ book-mcp-server/
 - [docs/USER-GUIDE.md](./docs/USER-GUIDE.md) — Book library tool reference
 - [docs/MANUAL-TEST-PLAN.md](./docs/MANUAL-TEST-PLAN.md) — Manual test procedures
 - [docs/decisions/](./docs/decisions/) — Architecture decision records
+
+## License
+
+[MIT](LICENSE)
