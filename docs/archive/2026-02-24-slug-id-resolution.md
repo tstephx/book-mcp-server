@@ -116,7 +116,7 @@ def test_resolve_book_id_multiple_matches_returns_first():
 **Step 2: Run to confirm all tests fail**
 
 ```bash
-cd /Users/taylorstephens/Dev/_Projects/book-mcp-server
+cd ~/Dev/_Projects/book-mcp-server
 .venv/bin/pytest tests/test_validators.py -v
 ```
 Expected: `ImportError` — `resolve_book_id` does not exist yet
@@ -315,7 +315,7 @@ git commit -m "feat: use resolve_book_id in book and chapter tools (slug support
 **Step 1: Verify imports work cleanly**
 
 ```bash
-cd /Users/taylorstephens/Dev/_Projects/book-mcp-server
+cd ~/Dev/_Projects/book-mcp-server
 .venv/bin/python -c "
 from src.utils.validators import resolve_book_id, validate_book_id, ValidationError
 from src.tools.book_tools import register_book_tools

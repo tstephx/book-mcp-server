@@ -46,3 +46,9 @@ entities.json
 **/.claude/settings.local.json
 .claude/.session-receipt.local.json
 .claude-handoff.local.md
+
+# Personal library catalog and local config (kept out of the public repo)
+chapter-title-corrections.json
+chapter-title-review.csv
+.coverage
+.mcp.json

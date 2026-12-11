@@ -16,7 +16,7 @@ Batch processed 109 books from the ebooks library and documented all system capa
 
 ### 1. Batch Book Processing
 
-Processed all 112 books from `/Users/taylorstephens/Documents/_ebooks`:
+Processed all 112 books from `~/Documents/_ebooks`:
 
 | Result | Count |
 |--------|-------|

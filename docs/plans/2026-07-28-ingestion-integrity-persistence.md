@@ -11,9 +11,9 @@
 ### Task 1: Persist exact rendered chapter hashes
 
 **Files:**
-- Modify: `/Users/taylorstephens/Dev/_Projects/book-ingestion-python/book_ingestion/storage/file_writer.py`
-- Modify: `/Users/taylorstephens/Dev/_Projects/book-ingestion-python/book_ingestion/storage/database.py`
-- Test: `/Users/taylorstephens/Dev/_Projects/book-ingestion-python/tests/processors/test_pipeline.py`
+- Modify: `~/Dev/_Projects/book-ingestion-python/book_ingestion/storage/file_writer.py`
+- Modify: `~/Dev/_Projects/book-ingestion-python/book_ingestion/storage/database.py`
+- Test: `~/Dev/_Projects/book-ingestion-python/tests/processors/test_pipeline.py`
 
 **Step 1: Write the failing tests**
 
@@ -61,10 +61,10 @@ git commit -m "fix: persist rendered chapter hashes"
 ### Task 2: Persist the classified book profile after ingestion
 
 **Files:**
-- Modify: `/Users/taylorstephens/Dev/_Projects/book-mcp-server/agentic_pipeline/adapters/processing_adapter.py`
-- Modify: `/Users/taylorstephens/Dev/_Projects/book-mcp-server/agentic_pipeline/orchestrator/orchestrator.py`
-- Test: `/Users/taylorstephens/Dev/_Projects/book-mcp-server/tests/test_processing_adapter.py`
-- Test: `/Users/taylorstephens/Dev/_Projects/book-mcp-server/tests/test_orchestrator.py`
+- Modify: `~/Dev/_Projects/book-mcp-server/agentic_pipeline/adapters/processing_adapter.py`
+- Modify: `~/Dev/_Projects/book-mcp-server/agentic_pipeline/orchestrator/orchestrator.py`
+- Test: `~/Dev/_Projects/book-mcp-server/tests/test_processing_adapter.py`
+- Test: `~/Dev/_Projects/book-mcp-server/tests/test_orchestrator.py`
 
 **Step 1: Write the failing tests**
 

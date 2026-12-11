@@ -10,7 +10,7 @@ updated: 2026-08-14
 ---
 
 ## Summary
-Follow-on to the career-coach-mcp constraint-trap task (the pilot). Is a db-schema skill worth it outside career-coach-mcp? Spans multiple repos — filed here since book-mcp-server is one of the readers of the canonical library DB and is where the 0-byte placeholder problem is worst.
+Follow-on to the pilot-repo constraint-trap task (the pilot). Is a db-schema skill worth it outside pilot-repo? Spans multiple repos — filed here since book-mcp-server is one of the readers of the canonical library DB and is where the 0-byte placeholder problem is worst.
 
 ## 1. Resolve the library.db ambiguity first
 Four repos are in the frame:
@@ -26,7 +26,7 @@ Four repos are in the frame:
 
 Three files share the name `library.db` and are almost certainly not the same schema. Confirm by diffing `sqlite_master` across the canonical DB, document-intelligence's, and book-ingestion-python's before assuming either way.
 
-## 2. Then, per repo — same gate as career-coach-mcp
+## 2. Then, per repo — same gate as pilot-repo
 Name one real schema-vs-code disagreement, or skip the repo. Sizing rule: under ~200 lines, plain skill; only reach for the subagent template when keeping the schema out of context is worth the cost of a dispatch.
 
 ## 3. Audit the 0-byte .db placeholders
