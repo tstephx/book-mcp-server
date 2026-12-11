@@ -109,7 +109,7 @@ agentic-pipeline = "agentic_pipeline.cli:main"
 # captures known-good state instead of a fresh latest-compatible resolve. An
 # unconstrained `uv lock` drifted 67 packages including numpy 1.26->2.5 and
 # cohere 5->7 — unacceptable on a shared MCP provider that periodical-parser,
-# book-ingestion-python, archana-portfolio and archana-interview launch out of.
+# book-ingestion-python, and partner repositories launch out of.
 #
 # Upgrades are deliberate: bump the pin here, re-run `uv lock --python 3.12`,
 # re-run the suite, and smoke each consumer.

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Replace YOUR_USERNAME with your macOS username before installing; launchd does not expand ~. -->
 <plist version="1.0">
 <dict>
     <key>Label</key>
@@ -8,7 +9,7 @@
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
-        <string>/Users/taylorstephens/Dev/_Projects/book-mcp-server/scripts/run-worker.sh</string>
+        <string>/Users/YOUR_USERNAME/Dev/_Projects/book-mcp-server/scripts/run-worker.sh</string>
     </array>
 
     <key>RunAtLoad</key>
@@ -18,10 +19,10 @@
     <true/>
 
     <key>StandardOutPath</key>
-    <string>/Users/taylorstephens/Library/Logs/agentic-pipeline-worker.log</string>
+    <string>/Users/YOUR_USERNAME/Library/Logs/agentic-pipeline-worker.log</string>
 
     <key>StandardErrorPath</key>
-    <string>/Users/taylorstephens/Library/Logs/agentic-pipeline-worker.err</string>
+    <string>/Users/YOUR_USERNAME/Library/Logs/agentic-pipeline-worker.err</string>
 
     <key>ThrottleInterval</key>
     <integer>30</integer>

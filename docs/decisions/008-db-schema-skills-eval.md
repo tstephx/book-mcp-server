@@ -13,7 +13,7 @@ modified: '2026-08-14'
 
 ## Context
 
-career-coach-mcp piloted a `db-schema` Claude Code skill (`.claude/skills/db-schema/SKILL.md`)
+pilot-repo piloted a `db-schema` Claude Code skill (`.claude/skills/db-schema/SKILL.md`)
 after `end_reason` (a `work_history` column) turned out to be constrained only in
 application code, not the DB schema — reading the DDL alone gave a false sense of
 what was and wasn't validated. Issue #8 asked whether that pattern is worth
@@ -42,7 +42,7 @@ wrong.
 
 ### Part 2 — per-repo gate
 
-Same bar as career-coach-mcp's pilot: name one real schema-vs-code
+Same bar as pilot-repo's pilot: name one real schema-vs-code
 disagreement, or explicitly skip with a reason. Investigated five repos in
 parallel. All five had a genuine trap — none were skipped.
 
@@ -54,7 +54,7 @@ parallel. All five had a genuine trap — none were skipped.
 | briefcase | `.claude/skills/db-schema/SKILL.md` | `chapters_fts` (used for all search) has zero sync triggers against `chapters` and has drifted — 211 chapters (2.5%) belonging to completed books are silently unsearchable, no error surfaced. |
 | Claude-Innit | `.claude/skills/db-schema/SKILL.md` | `vault_embeddings` is documented in-source as "deprecated, superseded by `vault_chunk_embeddings`" but its writer is still fully wired and simply never called — 0 rows forever, by design, not failure. Real vault embedding data (118,973 rows) lives in `vault_chunk_embeddings` instead. |
 
-All five skills match career-coach-mcp's shape exactly: orientation only,
+All five skills match pilot-repo's shape exactly: orientation only,
 never pastes table definitions, states the canonical source + live DB path,
 and lists known traps with file:line evidence. None needed the
 subagent-dispatch alternative the issue floated — no precedent for that shape
@@ -84,7 +84,7 @@ share already closed by its independent rename.
 
 ## Consequences
 
-- Every DB-backed repo checked had a real trap — the career-coach-mcp pattern
+- Every DB-backed repo checked had a real trap — the pilot-repo pattern
   generalizes, this wasn't a one-off. Worth treating "does this repo have a
   db-schema skill" as a standing question for any future DB-backed repo, not
   just these five.

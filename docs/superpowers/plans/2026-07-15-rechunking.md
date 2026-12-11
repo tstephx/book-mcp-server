@@ -1364,7 +1364,7 @@ Run this (READ-ONLY) against the live DB and capture the id for each title fragm
 ```bash
 source .venv/bin/activate && python3 - <<'EOF'
 import json, sqlite3
-db = "/Users/taylorstephens/Library/Application Support/book-library/library.db"
+db = "~/Library/Application Support/book-library/library.db"
 conn = sqlite3.connect(db); conn.row_factory = sqlite3.Row
 fragments = [
     "Rick Steves Sicily", "Designing Data", "Laws of UX",
@@ -1411,7 +1411,7 @@ python3 - <<'EOF'
 import json, sqlite3
 records = json.load(open("eval/gold-queries-manual.json"))
 assert 8 <= len(records) <= 12, f"expected ~10 records, got {len(records)}"
-db = "/Users/taylorstephens/Library/Application Support/book-library/library.db"
+db = "~/Library/Application Support/book-library/library.db"
 conn = sqlite3.connect(db)
 for r in records:
     assert r["source"] == "manual"

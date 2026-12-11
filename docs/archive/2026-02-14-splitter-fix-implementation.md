@@ -24,8 +24,8 @@ modified: '2026-02-14'
 
 | Project | Path | Venv |
 |---------|------|------|
-| book-ingestion-python | `/Users/taylorstephens/_Projects/book-ingestion-python/` | `.venv/` |
-| book-mcp-server | `/Users/taylorstephens/_Projects/book-mcp-server/` | `.venv/` |
+| book-ingestion-python | `~/_Projects/book-ingestion-python/` | `.venv/` |
+| book-mcp-server | `~/_Projects/book-mcp-server/` | `.venv/` |
 
 ### Key Files (book-ingestion-python)
 
@@ -213,7 +213,7 @@ class TestResplitAtBoundaries:
 **Step 2: Run tests to verify they fail**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-ingestion-python
+cd ~/_Projects/book-ingestion-python
 source .venv/bin/activate
 python -m pytest tests/processors/test_quality_resplit.py -v
 ```
@@ -416,7 +416,7 @@ Add these two methods to the class (after `_fixed_size_split`):
 **Step 4: Run tests to verify they pass**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-ingestion-python
+cd ~/_Projects/book-ingestion-python
 python -m pytest tests/processors/test_quality_resplit.py -v
 ```
 Expected: All tests PASS.
@@ -424,7 +424,7 @@ Expected: All tests PASS.
 **Step 5: Run existing tests to check for regressions**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-ingestion-python
+cd ~/_Projects/book-ingestion-python
 python -m pytest tests/ -v --tb=short 2>&1 | tail -30
 ```
 Expected: No new failures.
@@ -432,7 +432,7 @@ Expected: No new failures.
 **Step 6: Commit**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-ingestion-python
+cd ~/_Projects/book-ingestion-python
 git add book_ingestion/processors/chapter_splitter.py tests/processors/test_quality_resplit.py
 git commit -m "feat: add post-split quality gate to re-split oversized chapters"
 ```
@@ -519,7 +519,7 @@ def test_process_book_default_no_force_fallback():
 **Step 2: Run test to verify it fails**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-mcp-server
+cd ~/_Projects/book-mcp-server
 source .venv/bin/activate
 python -m pytest tests/test_force_fallback.py -v
 ```
@@ -589,7 +589,7 @@ In `_detect_chapters()`, after the method signature, add:
 **Step 4: Run tests to verify they pass**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-mcp-server
+cd ~/_Projects/book-mcp-server
 python -m pytest tests/test_force_fallback.py -v
 ```
 Expected: PASS.
@@ -597,18 +597,18 @@ Expected: PASS.
 **Step 5: Run full test suite in both projects**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-ingestion-python && python -m pytest tests/ -v --tb=short 2>&1 | tail -10
-cd /Users/taylorstephens/_Projects/book-mcp-server && python -m pytest tests/ -v --tb=short 2>&1 | tail -10
+cd ~/_Projects/book-ingestion-python && python -m pytest tests/ -v --tb=short 2>&1 | tail -10
+cd ~/_Projects/book-mcp-server && python -m pytest tests/ -v --tb=short 2>&1 | tail -10
 ```
 Expected: No regressions.
 
 **Step 6: Commit in both projects**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-ingestion-python
+cd ~/_Projects/book-ingestion-python
 git add -A && git commit -m "feat: add force_fallback parameter to skip anchor detection"
 
-cd /Users/taylorstephens/_Projects/book-mcp-server
+cd ~/_Projects/book-mcp-server
 git add tests/test_force_fallback.py agentic_pipeline/adapters/processing_adapter.py
 git commit -m "feat: add force_fallback support to ProcessingAdapter"
 ```
@@ -795,7 +795,7 @@ def test_retry_uses_force_fallback(config, sample_book):
 **Step 2: Run tests to verify they fail**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-mcp-server
+cd ~/_Projects/book-mcp-server
 python -m pytest tests/test_validation_retry.py -v
 ```
 Expected: FAIL — retry logic doesn't exist yet.
@@ -882,7 +882,7 @@ Note: The TRANSITIONS map already allows `VALIDATING → NEEDS_RETRY` and `NEEDS
 **Step 4: Run tests to verify they pass**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-mcp-server
+cd ~/_Projects/book-mcp-server
 python -m pytest tests/test_validation_retry.py -v
 ```
 Expected: PASS.
@@ -890,7 +890,7 @@ Expected: PASS.
 **Step 5: Run full test suite**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-mcp-server
+cd ~/_Projects/book-mcp-server
 python -m pytest tests/ -v --tb=short 2>&1 | tail -15
 ```
 Expected: No regressions. Existing orchestrator tests may need the `ExtractionValidator.validate` mock updated to account for the retry path.
@@ -898,7 +898,7 @@ Expected: No regressions. Existing orchestrator tests may need the `ExtractionVa
 **Step 6: Commit**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-mcp-server
+cd ~/_Projects/book-mcp-server
 git add agentic_pipeline/orchestrator/orchestrator.py tests/test_validation_retry.py
 git commit -m "feat: retry with force_fallback on first validation failure"
 ```
@@ -1006,7 +1006,7 @@ def test_reprocess_dry_run_json(db_with_books):
 **Step 2: Run tests to verify they fail**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-mcp-server
+cd ~/_Projects/book-mcp-server
 python -m pytest tests/test_reprocess_cli.py -v
 ```
 Expected: FAIL — `reprocess` command doesn't exist.
@@ -1151,7 +1151,7 @@ def reprocess(flagged: bool, execute: bool, as_json: bool):
 **Step 4: Run tests to verify they pass**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-mcp-server
+cd ~/_Projects/book-mcp-server
 python -m pytest tests/test_reprocess_cli.py -v
 ```
 Expected: PASS.
@@ -1159,7 +1159,7 @@ Expected: PASS.
 **Step 5: Run full test suite**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-mcp-server
+cd ~/_Projects/book-mcp-server
 python -m pytest tests/ -v --tb=short 2>&1 | tail -15
 ```
 Expected: No regressions.
@@ -1167,7 +1167,7 @@ Expected: No regressions.
 **Step 6: Commit**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-mcp-server
+cd ~/_Projects/book-mcp-server
 git add agentic_pipeline/cli.py tests/test_reprocess_cli.py
 git commit -m "feat: add reprocess CLI command for re-queuing flagged books"
 ```
@@ -1181,7 +1181,7 @@ After all code changes are committed and tests pass:
 **Step 1: Dry-run the reprocess command**
 
 ```bash
-cd /Users/taylorstephens/_Projects/book-mcp-server
+cd ~/_Projects/book-mcp-server
 source .venv/bin/activate
 agentic-pipeline reprocess --flagged
 ```

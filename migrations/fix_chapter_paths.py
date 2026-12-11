@@ -25,8 +25,8 @@ PROCESSED_DIR = Path.home() / "Library" / "Application Support" / "book-library"
 
 # Old path prefixes that need rewriting
 STALE_PREFIXES = [
-    "/Users/taylorstephens/_Projects/book-ingestion-python/data/processed/",
-    "/Users/taylorstephens/Dev/_Projects/book-ingestion-python/data/processed/",
+    f"{Path.home()}/_Projects/book-ingestion-python/data/processed/",
+    f"{Path.home()}/Dev/_Projects/book-ingestion-python/data/processed/",
 ]
 
 

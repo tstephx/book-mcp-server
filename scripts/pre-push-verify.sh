@@ -52,7 +52,7 @@ done < <(git -C "$repository_root" ls-files -- '.claude' '.mcp.json' 'CLAUDE.md'
 portability_hits=""
 if [[ ${#portability_targets[@]} -gt 0 ]]; then
   portability_hits="$(grep -Hn '/Users/' "${portability_targets[@]}" 2>/dev/null \
-    | grep -vE '/Users/taylorstephens/Library/Application Support/book-library/library\.db' \
+    | grep -vE '/Users/[^/]+/Library/Application Support/book-library/library\.db' \
     || true)"
 fi
 

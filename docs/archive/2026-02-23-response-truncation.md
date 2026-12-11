@@ -47,7 +47,7 @@ def test_default_chapter_tokens_env_override():
 **Step 2: Run test to verify it fails**
 
 ```bash
-cd /Users/taylorstephens/Dev/_Projects/book-mcp-server
+cd ~/Dev/_Projects/book-mcp-server
 .venv/bin/pytest tests/test_config.py::test_default_chapter_tokens_exists -v
 ```
 Expected: `FAILED — AttributeError: type object 'Config' has no attribute 'DEFAULT_CHAPTER_TOKENS'`
@@ -395,7 +395,7 @@ git commit -m "feat: add limit param to get_topic_coverage (default 20 books)"
 **Step 1: Check the MCP server starts cleanly**
 
 ```bash
-cd /Users/taylorstephens/Dev/_Projects/book-mcp-server
+cd ~/Dev/_Projects/book-mcp-server
 .venv/bin/python -c "
 from src.tools.discovery_tools import register_discovery_tools
 from src.tools.chapter_tools import register_chapter_tools

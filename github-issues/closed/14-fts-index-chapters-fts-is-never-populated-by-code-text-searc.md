@@ -16,7 +16,7 @@ Nothing in the code populates the `chapters_fts` FTS5 table. `src/database.py:15
 - `src/utils/fts_search.py:164` `rebuild_fts_index()` — no caller in this repo, no CLI command, no script
 - `src/utils/fts_search.py:220` `sync_fts_chapter()` — no caller
 
-`full_text_search()` (same file, line 54) is called from `src/server.py` by the `text_search` tool, and my-mcp-portfolio's `book_library_client.py:169-173` also queries `chapters_fts` on the shared `library.db`. Both return nothing on a fresh or re-ingested library until someone calls `rebuild_fts_index()` by hand. `docs/archive/2026-02-11-part2-test-results.md:39` records exactly that happening.
+`full_text_search()` (same file, line 54) is called from `src/server.py` by the `text_search` tool, and sibling-repo's `book_library_client.py:169-173` also queries `chapters_fts` on the shared `library.db`. Both return nothing on a fresh or re-ingested library until someone calls `rebuild_fts_index()` by hand. `docs/archive/2026-02-11-part2-test-results.md:39` records exactly that happening.
 
 book-ingestion-python does not reference `chapters_fts` either (checked 2026-10-30).
 
